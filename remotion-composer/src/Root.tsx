@@ -11,6 +11,7 @@ import {
   calculateTitledVideoMetadata,
 } from "./TitledVideo";
 import { EndTag, EndTagProps } from "./components/EndTag";
+import { TypedOverlay, TypedOverlayProps } from "./components/TypedOverlay";
 import { HeroTitle } from "./components/HeroTitle";
 import { ProductReveal, ProductRevealProps } from "./components/ProductReveal";
 import { CaptionOverlay, WordCaption } from "./components/CaptionOverlay";
@@ -329,6 +330,25 @@ export const Root: React.FC = () => {
           fadeOutSeconds: 1.5,
           overlay: true,
         } as EndTagProps}
+      />
+      <Composition
+        id="TypedOverlay"
+        component={TypedOverlay}
+        // ~5s at 30fps = 150 frames. Render CLI overrides duration + props.
+        durationInFrames={150}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          location: "THE SOMME",
+          detail: "1 JULY 1916 · 57,000 BRITISH CASUALTIES",
+          accent: "#E6C067",
+          fadeInSeconds: 0.5,
+          holdSeconds: 4.0,
+          fadeOutSeconds: 0.6,
+          typeSpeedCps: 22,
+          overlay: true,
+        } as TypedOverlayProps}
       />
     </>
   );
